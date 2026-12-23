@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Eye · for you</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 10% 20%, #1a0b1a, #0b0a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            padding: 1rem;
+        }
+
+        /* main card – soft glow */
+        .love-card {
+            background: rgba(20, 8, 28, 0.75);
+            backdrop-filter: blur(8px);
+            border-radius: 3rem 3rem 2rem 2rem;
+            padding: 1.5rem 1.5rem 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(255, 105, 180, 0.15), 0 0 40px #ff99cc33;
+            border: 1px solid #ffb6c180;
+            transition: box-shadow 0.3s ease;
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .love-card:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9), 0 0 0 3px #ffb6c1, 0 0 60px #ff99cc80;
+        }
+
+        /* headline */
+        .love-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .love-header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            background: linear-gradient(145deg, #ffe4ec, #ffb3c6, #ff8aa1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px #ff99cc, 0 0 30px #ff4d6d;
+            font-family: 'Segoe UI', 'Quicksand', sans-serif;
+            word-break: break-word;
+        }
+
+        .love-header span {
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 12px #ff4d6d);
+            animation: pulse 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+                text-shadow: 0 0 25px #ff1a5e;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+        }
+
+        /* main eye area – big heart & eyes */
+        .eye-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .big-heart {
+            font-size: 6rem;
+            line-height: 1;
+            filter: drop-shadow(0 0 25px #ff2d55) drop-shadow(0 0 45px #ff99cc);
+            animation: heartBeat 1.4s infinite alternate;
+            margin-bottom: 0.2rem;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+
+        .big-heart:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes heartBeat {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.12);
+            }
+        }
+
+        /* the eye — our love eye */
+        .eye {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2.2rem;
+            margin: 0.8rem 0 0.5rem;
+            position: relative;
+        }
+
+        /* each eye */
+        .eye-ball {
+            width: 130px;
+            height: 130px;
+            background: #fff4f8;
+            border-radius: 50%;
+            box-shadow:
+                inset 0 0 30px #ffb3c6,
+                0 0 0 8px #3a1e2b,
+                0 0 0 12px #ffb6c1,
+                0 10px 30px #ff1a5e,
+                0 0 50px #ff99cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: box-shadow 0.2s;
+        }
+
+        .eye-ball:hover {
+            box-shadow:
+                inset 0 0 40px #ff99cc,
+                0 0 0 8px #4a2533,
+                0 0 0 14px #ffa5b9,
+                0 10px 40px #ff1a5e,
+                0 0 70px #ff4d6d;
+        }
+
+        /* iris — glowing heart */
+        .iris {
+            width: 85px;
+            height: 85px;
+            background: radial-gradient(circle at 35% 35%, #ffc0cb, #ff3b6f, #b3002d);
+            border-radius: 50%;
+            box-shadow: inset 0 0 20px #ffe4ec, 0 0 30px #ff2d55;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        /* tiny heart pupil */
+        .pupil-heart {
+            font-size: 2.8rem;
+            line-height: 1;
+            filter: drop-shadow(0 0 8px white) drop-shadow(0 0 15px #ff1a5e);
+            animation: pupilGlow 1.2s infinite alternate;
+            transition: transform 0.2s;
+        }
+
+        @keyframes pupilGlow {
+            0% {
+                filter: drop-shadow(0 0 6px white) drop-shadow(0 0 12px #ff1a5e);
+            }
+
+            100% {
+                filter: drop-shadow(0 0 14px white) drop-shadow(0 0 28px #ff3b6f);
+            }
+        }
+
+        /* eyelashes – cute little sparkles */
+        .eye-ball::before,
+        .eye-ball::after {
+            content: "✨";
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 10px #fff9b0);
+            pointer-events: none;
+        }
+
+        .eye-ball::before {
+            top: -10px;
+            left: 10px;
+            transform: rotate(-15deg);
+        }
+
+        .eye-ball::after {
+            bottom: -10px;
+            right: 10px;
+            transform: rotate(15deg);
+            content: "💫";
+            font-size: 1.6rem;
+        }
+
+        /* floating message – you + me */
+        .message {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 2rem;
+            background: rgba(255, 192, 203, 0.08);
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            border: 1px solid #ffb6c170;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 30px #ff99cc40;
+        }
+
+        .message span {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #ffe4ec;
+            letter-spacing: 1px;
+            text-shadow: 0 0 12px #ff4d6d;
+        }
+
+        .message .heart-icon {
+            font-size: 2rem;
+            animation: float 1.9s infinite alternate ease-in-out;
+            filter: drop-shadow(0 0 15px #ff1a5e);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            100% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* personal note */
+        .personal-note {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-size: 1.2rem;
+            color: #ffb3c6;
+            text-shadow: 0 0 10px #ff4d6d;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, transparent, #ff99cc20, transparent);
+            padding: 0.7rem 0.5rem;
+            border-radius: 40px;
+        }
+
+        .personal-note i {
+            font-style: normal;
+            display: inline-block;
+            animation: wink 2.5s infinite;
+        }
+
+        @keyframes wink {
+
+            0%,
+            70%,
+            100% {
+                opacity: 1;
+            }
+
+            75% {
+                opacity: 0.3;
+            }
+        }
+
+        /* mobile adjustments */
+        @media (max-width: 550px) {
+            .love-card {
+                padding: 1rem 1rem 2rem;
+            }
+
+            .love-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .big-heart {
+                font-size: 4.5rem;
+            }
+
+            .eye-ball {
+                width: 100px;
+                height: 100px;
+            }
+
+            .iris {
+                width: 65px;
+                height: 65px;
+            }
+
+            .pupil-heart {
+                font-size: 2rem;
+            }
+
+            .eye {
+                gap: 1.2rem;
+            }
+
+            .message span {
+                font-size: 1.2rem;
+            }
+
+            .personal-note {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .eye-ball {
+                width: 80px;
+                height: 80px;
+            }
+
+            .iris {
+                width: 55px;
+                height: 55px;
+            }
+
+            .pupil-heart {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* add a tiny bit of sparkle animation */
+        .sparkle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(circle at 30% 40%, #ffb3c610 0%, transparent 40%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sparkle-bg"></div>
+
+    <div class="love-card">
+        <!-- title -->
+        <div class="love-header">
+            <h1>LOVE EYE</h1>
+            <span>❤️</span>
+        </div>
+
+        <!-- eye + heart area -->
+        <div class="eye-container">
+            <!-- big pulsing heart above eyes -->
+            <div class="big-heart">❤️</div>
+
+            <!-- the two eyes (love eyes) -->
+            <div class="eye">
+                <!-- left eye -->
+                <div class="eye-ball">
+                    <div class="iris">
+                        <div class="pupil-heart">❤️</div>
+                    </div>
+                </div>
+                <!-- right eye -->
+                <div class="eye-ball">
+                    <div class="iris">
+                        <div class="pupil-heart">❤️</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- message with hearts -->
+        <div class="message">
+            <span>👁️‍🗨️ you & me</span>
+            <span class="heart-icon">💖</span>
+            <span>forever</span>
+        </div>
+
+        <!-- personal dedication (edit with her name or a note) -->
+        <div class="personal-note">
+            <i>✨</i> made with all my love, just for you <i>✨</i>
+        </div>
+    </div>
+</body>
+
+</html>

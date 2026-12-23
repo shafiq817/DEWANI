@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a050b" />
+    <title>Love Eye — For Your Eyes Only</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Noto+Serif+Devanagari:wght@300;400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body class="is-sealed">
+    <!-- Ambient atmospheric canvas + film grain + soft vignette -->
+    <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-aura" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Custom burst layer for floating hearts/petals -->
+    <div id="burstLayer" class="burst-layer" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         ENTRY CURTAIN (Unlocks sound gracefully on user tap)
+         ===================================================== -->
+    <div id="entryCurtain" class="entry-curtain" role="dialog" aria-modal="true" aria-labelledby="curtainTitle">
+        <div class="curtain-inner">
+            <div class="curtain-monogram" aria-hidden="true">
+                <svg viewBox="0 0 120 70" class="curtain-eye-mark">
+                    <path class="eye-outline" d="M8 35 C28 8, 92 8, 112 35 C92 62, 28 62, 8 35 Z" fill="none"
+                        stroke="currentColor" stroke-width="1.2" />
+                    <circle cx="60" cy="35" r="15" fill="none" stroke="currentColor" stroke-width="0.9"
+                        opacity="0.65" />
+                    <path
+                        d="M60 42.5 C60 42.5 50 35.8 50 30.8 C50 27.6 52.5 25.5 55.3 25.5 C57.2 25.5 59 26.6 60 28.3 C61 26.6 62.8 25.5 64.7 25.5 C67.5 25.5 70 27.6 70 30.8 C70 35.8 60 42.5 60 42.5 Z"
+                        fill="currentColor" class="curtain-heart" />
+                </svg>
+            </div>
+
+            <p class="curtain-eyebrow">A Private Keepsake</p>
+            <h1 id="curtainTitle" class="curtain-title">
+                For <span data-recipient-inline>Your</span> <em>Eyes</em> Only
+            </h1>
+            <p class="curtain-subtitle">
+                A short film, a quiet heartbeat, and everything I never say out loud.
+            </p>
+
+            <div class="curtain-actions">
+                <button id="openWithSound" class="btn-primary" type="button">
+                    <span class="btn-glow" aria-hidden="true"></span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M5 3.868v16.264a1 1 0 0 0 1.504.864l13.99-8.132a1 1 0 0 0 0-1.728L6.504 3.004A1 1 0 0 0 5 3.868Z"
+                            fill="currentColor" />
+                    </svg>
+                    <span>Open with Sound</span>
+                </button>
+                <button id="openMuted" class="btn-text" type="button">
+                    Open quietly (muted)
+                </button>
+            </div>
+
+            <p class="curtain-hint">Best experienced with volume gently turned up</p>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         FLOATING GLASS NAVIGATION
+         ===================================================== -->
+    <header id="siteNav" class="site-nav" aria-label="Primary navigation">
+        <a href="#film" class="nav-brand">
+            <span class="nav-dot" aria-hidden="true"></span>
+            <span class="nav-brand-text">LOVE EYE</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#film">The Film</a>
+            <a href="#eyes">Love Eyes</a>
+            <a href="#story">Verses</a>
+        </nav>
+
+        <button id="navAudioToggle" class="nav-audio-btn" type="button" aria-label="Toggle sound" aria-pressed="true">
+            <span class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+            <span class="nav-audio-label">Sound</span>
+        </button>
+    </header>
+
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+    <main class="page-main">
+
+        <!-- CHAPTER I: HERO + FILM SHOWCASE -->
+        <section id="film" class="section-hero">
+            <div class="hero-copy reveal">
+                <p class="eyebrow">
+                    <span class="hairline" aria-hidden="true"></span>
+                    <span data-dedication-eyebrow>Made For My Favorite View</span>
+                    <span class="hairline" aria-hidden="true"></span>
+                </p>
+                <h2 class="hero-title">
+                    <span class="title-roman">Love Eye</span>
+                    <span class="title-italic">where the whole world goes quiet</span>
+                </h2>
+            </div>
+
+            <!-- Museum-framed 16:9 Cinema Stage -->
+            <div class="cinema-stage-wrap reveal" id="cinemaStageWrap">
+                <!-- Real-time ambilight glow sampled from live video -->
+                <div class="cinema-ambilight-wrap" aria-hidden="true">
+                    <div class="cinema-halo"></div>
+                    <canvas id="ambilightCanvas" class="ambilight-canvas" width="96" height="54"></canvas>
+                </div>
+
+                <div class="cinema-perspective" id="cinemaPerspective">
+                    <figure class="cinema-frame" id="cinemaFrame">
+                        <!-- Subtle specular cursor sheen & metallic edge -->
+                        <div class="frame-specular" aria-hidden="true"></div>
+
+                        <!-- Decorative film registration corners -->
+                        <span class="corner tl" aria-hidden="true"></span>
+                        <span class="corner tr" aria-hidden="true"></span>
+                        <span class="corner bl" aria-hidden="true"></span>
+                        <span class="corner br" aria-hidden="true"></span>
+
+                        <!-- Minimal A24-style screening header plate -->
+                        <div class="frame-meta-bar" aria-hidden="true">
+                            <span class="meta-live">
+                                <span class="live-dot"></span>
+                                <span id="metaStatusLabel">NOW PLAYING</span>
+                            </span>
+                            <span class="meta-title">SHORT FILM &middot; NO. 01</span>
+                            <span class="meta-specs" id="metaSpecsLabel">VELVET &middot; 1&times;</span>
+                        </div>
+
+                        <div class="video-viewport" id="videoViewport" data-rotation="-90" data-grade="velvet">
+                            <video id="loveVideo" class="love-video" src="./assets/her-eyes.mp4" playsinline
+                                webkit-playsinline loop preload="auto">
+                                Your browser does not support embedded video.
+                            </video>
+
+                            <!-- Delicate warm cinema glaze + subtle sapphire glass reflection -->
+                            <div class="video-vignette" aria-hidden="true"></div>
+                            <div class="video-glass-sheen" aria-hidden="true"></div>
+
+                            <!-- Brief tap feedback flash -->
+                            <div class="tap-feedback" id="tapFeedback" aria-hidden="true">
+                                <svg class="tf-play" viewBox="0 0 24 24">
+                                    <path d="M6.5 4.5v15l12.5-7.5-12.5-7.5Z" fill="currentColor" />
+                                </svg>
+                                <svg class="tf-pause" viewBox="0 0 24 24">
+                                    <rect x="6" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor" />
+                                    <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2" fill="currentColor" />
+                                </svg>
+                            </div>
+
+                            <!-- Subtle muted-audio prompt pill (shown only when muted after opening) -->
+                            <button id="unmutePrompt" class="unmute-prompt" type="button" hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="none" stroke="currentColor"
+                                        stroke-width="1.7" stroke-linejoin="round" />
+                                    <path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor"
+                                        stroke-width="1.7" stroke-linecap="round" />
+                                </svg>
+                                <span>Tap for sound</span>
+                            </button>
+
+                            <!-- Double-ring glass center play button when paused -->
+                            <button id="centerPlayBtn" class="center-play-btn" type="button" aria-label="Play film">
+                                <span class="play-ring" aria-hidden="true"></span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M6.5 4.5v15l12.5-7.5-12.5-7.5Z" fill="currentColor" />
+                                </svg>
+                            </button>
+
+                            <!-- Floating frosted control dock -->
+                            <div class="video-controls" id="videoControls">
+                                <div class="controls-dock">
+                                    <div class="progress-track" id="progressTrack" role="slider"
+                                        aria-label="Film timeline" aria-valuemin="0" aria-valuemax="100"
+                                        aria-valuenow="0" tabindex="0">
+                                        <div class="progress-buffer"></div>
+                                        <div class="progress-ticks" id="progressTicks" aria-hidden="true"></div>
+                                        <div class="progress-fill" id="progressFill"></div>
+                                        <div class="progress-thumb" id="progressThumb"></div>
+                                        <div class="scrub-tooltip" id="scrubTooltip" aria-hidden="true">0:00</div>
+                                    </div>
+
+                                    <div class="controls-row">
+                                        <div class="controls-left">
+                                            <button id="playPauseBtn" class="ctrl-btn" type="button"
+                                                aria-label="Pause film">
+                                                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M6.5 4.5v15l12.5-7.5-12.5-7.5Z" fill="currentColor" />
+                                                </svg>
+                                                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <rect x="6" y="4.5" width="4.2" height="15" rx="1.2"
+                                                        fill="currentColor" />
+                                                    <rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"
+                                                        fill="currentColor" />
+                                                </svg>
+                                            </button>
+
+                                            <button id="muteBtn" class="ctrl-btn" type="button" aria-label="Mute film">
+                                                <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="none"
+                                                        stroke="currentColor" stroke-width="1.6"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.2 9.2 0 0 1 0 13"
+                                                        fill="none" stroke="currentColor" stroke-width="1.5"
+                                                        stroke-linecap="round" />
+                                                </svg>
+                                                <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="none"
+                                                        stroke="currentColor" stroke-width="1.6"
+                                                        stroke-linejoin="round" />
+                                                    <path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor"
+                                                        stroke-width="1.6" stroke-linecap="round" />
+                                                </svg>
+                                            </button>
+
+                                            <span class="time-readout">
+                                                <span id="currentTime">0:00</span>
+                                                <span class="time-sep">/</span>
+                                                <span id="totalTime">0:13</span>
+                                            </span>
+                                        </div>
+
+                                        <div class="controls-right">
+                                            <button id="speedBtn" class="ctrl-pill-btn" type="button"
+                                                aria-label="Toggle slow motion speed"
+                                                title="Toggle dreamy slow-mo">1&times;</button>
+                                            <button id="gradeBtn" class="ctrl-pill-btn" type="button"
+                                                aria-label="Cycle cinema color grade" title="Switch color grade">
+                                                <span class="grade-dot" aria-hidden="true"></span>
+                                                <span id="gradeLabel">Velvet</span>
+                                            </button>
+                                            <button id="restartBtn" class="ctrl-btn" type="button"
+                                                aria-label="Restart film" title="Replay from beginning">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" fill="none"
+                                                        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                    <path d="M4.5 4.5V9H9" fill="none" stroke="currentColor"
+                                                        stroke-width="1.6" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg>
+                                            </button>
+                                            <button id="rotateBtn" class="ctrl-btn" type="button"
+                                                aria-label="Rotate video orientation" title="Rotate frame">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M20 11a8 8 0 1 0-2.3 5.7" fill="none" stroke="currentColor"
+                                                        stroke-width="1.6" stroke-linecap="round" />
+                                                    <path d="M20 5v6h-6" fill="none" stroke="currentColor"
+                                                        stroke-width="1.6" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg>
+                                            </button>
+                                            <button id="fullscreenBtn" class="ctrl-btn" type="button"
+                                                aria-label="Enter theater mode" title="Theater mode">
+                                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none"
+                                                        stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                                        stroke-linejoin="round" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subtle engraved bottom caption plate -->
+                        <div class="frame-bottom-plate" aria-hidden="true">
+                            <span></span>
+                            <span>IN YOUR EYES</span>
+                            <span></span>
+                        </div>
+                    </figure>
+                </div>
+
+                <!-- Synchronized Poetic Shayari Subtitle Stage -->
+                <div class="caption-stage" aria-live="polite">
+                    <div class="caption-line-wrap" id="captionDisplay">
+                        <p class="caption-hindi" id="captionHindi">उसकी आंखें…</p>
+                        <p class="caption-roman" id="captionRoman">Uski aankhein…</p>
+                        <p class="caption-en" id="captionEn">“Her eyes…”</p>
+                        <div class="caption-progress-rail" aria-hidden="true">
+                            <span id="captionCueFill"></span>
+                        </div>
+                    </div>
+
+                    <div class="chapter-dots" id="chapterDots" role="tablist" aria-label="Jump to verse">
+                        <!-- Generated dynamically from SHAYARI cues -->
+                    </div>
+                </div>
+            </div>
+
+            <a href="#eyes" class="scroll-cue" aria-label="Scroll to Love Eyes">
+                <span>Scroll</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5v14m0 0-5-5m5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.3"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </a>
+        </section>
+
+        <!-- CHAPTER II: INTERACTIVE LOVE EYES (Elevated tribute to original code) -->
+        <section id="eyes" class="section-eyes">
+            <div class="section-heading reveal">
+                <p class="eyebrow">
+                    <span class="hairline" aria-hidden="true"></span>
+                    <span>Chapter Two</span>
+                    <span class="hairline" aria-hidden="true"></span>
+                </p>
+                <h2 class="section-title">Eyes That Only See <em>You</em></h2>
+                <p class="section-lead">
+                    Move gently across the screen — and watch who they always follow.
+                </p>
+            </div>
+
+            <div class="love-eyes-sanctuary reveal" id="eyesSanctuary">
+                <!-- Central glowing heart crest above eyes (honoring original .big-heart) -->
+                <button id="bigHeartBtn" class="big-heart-crest" type="button" aria-label="Pulse heart">
+                    <span class="heart-ring ring-1" aria-hidden="true"></span>
+                    <span class="heart-ring ring-2" aria-hidden="true"></span>
+                    <svg class="crest-heart-svg" viewBox="0 0 64 60" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="heartGrad" cx="38%" cy="30%" r="72%">
+                                <stop offset="0%" stop-color="#ffd9e3" />
+                                <stop offset="40%" stop-color="#ff537c" />
+                                <stop offset="85%" stop-color="#b5173e" />
+                                <stop offset="100%" stop-color="#690821" />
+                            </radialGradient>
+                        </defs>
+                        <path
+                            d="M32 54.5 C32 54.5 6 38.2 6 20.6 C6 11.4 13.1 4.5 21.8 4.5 C26.7 4.5 30.2 7.1 32 10.6 C33.8 7.1 37.3 4.5 42.2 4.5 C50.9 4.5 58 11.4 58 20.6 C58 38.2 32 54.5 32 54.5 Z"
+                            fill="url(#heartGrad)" />
+                    </svg>
+                </button>
+
+                <!-- Twin Interactive Love Eyes -->
+                <div class="eyes-pair" id="eyesPair">
+                    <!-- Left Eye -->
+                    <button class="luxury-eye" type="button" data-eye="left" aria-label="Left love eye, tap to wink">
+                        <span class="eye-aura" aria-hidden="true"></span>
+                        <span class="eye-lashes" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </span>
+                        <span class="eye-socket">
+                            <span class="eye-sclera">
+                                <span class="eye-iris" data-iris>
+                                    <span class="iris-fibers" aria-hidden="true"></span>
+                                    <span class="iris-heart-pupil">
+                                        <svg viewBox="0 0 40 38" aria-hidden="true">
+                                            <path
+                                                d="M20 34 C20 34 3.5 23.4 3.5 12.6 C3.5 7 7.8 2.8 13.2 2.8 C16.3 2.8 18.8 4.5 20 6.8 C21.2 4.5 23.7 2.8 26.8 2.8 C32.2 2.8 36.5 7 36.5 12.6 C36.5 23.4 20 34 20 34 Z"
+                                                fill="#ffe9ef" />
+                                        </svg>
+                                    </span>
+                                    <span class="catchlight primary" aria-hidden="true"></span>
+                                    <span class="catchlight secondary" aria-hidden="true"></span>
+                                </span>
+                            </span>
+                            <span class="eyelid eyelid-top" aria-hidden="true"></span>
+                            <span class="eyelid eyelid-bottom" aria-hidden="true"></span>
+                        </span>
+                        <span class="eye-sparkle s1" aria-hidden="true"></span>
+                        <span class="eye-sparkle s2" aria-hidden="true"></span>
+                    </button>
+
+                    <!-- Delicate golden infinity bridge -->
+                    <div class="eyes-bridge" aria-hidden="true">
+                        <svg viewBox="0 0 64 24">
+                            <path d="M4 12 C14 4, 24 4, 32 12 C40 20, 50 20, 60 12" fill="none" stroke="currentColor"
+                                stroke-width="1" stroke-dasharray="2 4" opacity="0.55" />
+                            <circle cx="32" cy="12" r="2.2" fill="currentColor" />
+                        </svg>
+                    </div>
+
+                    <!-- Right Eye -->
+                    <button class="luxury-eye" type="button" data-eye="right" aria-label="Right love eye, tap to wink">
+                        <span class="eye-aura" aria-hidden="true"></span>
+                        <span class="eye-lashes" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </span>
+                        <span class="eye-socket">
+                            <span class="eye-sclera">
+                                <span class="eye-iris" data-iris>
+                                    <span class="iris-fibers" aria-hidden="true"></span>
+                                    <span class="iris-heart-pupil">
+                                        <svg viewBox="0 0 40 38" aria-hidden="true">
+                                            <path
+                                                d="M20 34 C20 34 3.5 23.4 3.5 12.6 C3.5 7 7.8 2.8 13.2 2.8 C16.3 2.8 18.8 4.5 20 6.8 C21.2 4.5 23.7 2.8 26.8 2.8 C32.2 2.8 36.5 7 36.5 12.6 C36.5 23.4 20 34 20 34 Z"
+                                                fill="#ffe9ef" />
+                                        </svg>
+                                    </span>
+                                    <span class="catchlight primary" aria-hidden="true"></span>
+                                    <span class="catchlight secondary" aria-hidden="true"></span>
+                                </span>
+                            </span>
+                            <span class="eyelid eyelid-top" aria-hidden="true"></span>
+                            <span class="eyelid eyelid-bottom" aria-hidden="true"></span>
+                        </span>
+                        <span class="eye-sparkle s1" aria-hidden="true"></span>
+                        <span class="eye-sparkle s2" aria-hidden="true"></span>
+                    </button>
+                </div>
+
+                <!-- Elevated Original Promise Pill: "you & me • forever" -->
+                <div class="promise-pill">
+                    <span>you &amp; me</span>
+                    <svg class="mini-heart" viewBox="0 0 24 22" aria-hidden="true">
+                        <path
+                            d="M12 20.5 C12 20.5 1.5 13.8 1.5 7.2 C1.5 3.6 4.4 1 7.8 1 C9.8 1 11.3 2.1 12 3.7 C12.7 2.1 14.2 1 16.2 1 C19.6 1 22.5 3.6 22.5 7.2 C22.5 13.8 12 20.5 12 20.5 Z"
+                            fill="currentColor" />
+                    </svg>
+                    <span>forever</span>
+                </div>
+
+                <div class="eyes-actions">
+                    <button id="winkBtn" class="btn-outline" type="button">Tap to Wink</button>
+                    <button id="showerHeartsBtn" class="btn-outline" type="button">
+                        <span>Send Love</span>
+                        <span id="heartCount" class="heart-count" aria-live="polite">0</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER III: SHAYARI VERSES (Synced directly to the film) -->
+        <section id="story" class="section-story">
+            <div class="section-heading reveal">
+                <p class="eyebrow">
+                    <span class="hairline" aria-hidden="true"></span>
+                    <span>Chapter Three</span>
+                    <span class="hairline" aria-hidden="true"></span>
+                </p>
+                <h2 class="section-title">Every Word, <em>Timed to You</em></h2>
+                <p class="section-lead">
+                    Tap any line to jump straight back to that moment in the film.
+                </p>
+            </div>
+
+            <div class="verses-grid reveal" id="versesGrid">
+                <!-- Populated from SHAYARI cues in app.js -->
+            </div>
+
+            <div class="trio-grid reveal">
+                <article class="trio-card">
+                    <span class="trio-index">01</span>
+                    <h3>The Quiet</h3>
+                    <p>How every loud thought in my head softens the moment you look up.</p>
+                </article>
+                <article class="trio-card">
+                    <span class="trio-index">02</span>
+                    <h3>The Warmth</h3>
+                    <p>That golden, unhurried glow that makes an ordinary second feel like cinema.</p>
+                </article>
+                <article class="trio-card">
+                    <span class="trio-index">03</span>
+                    <h3>The Promise</h3>
+                    <p>Not just a glance I fell for once — the view I want for every year ahead.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================
+         FOOTER DEDICATION
+         ===================================================== -->
+    <footer class="site-footer reveal">
+        <div class="footer-rule" aria-hidden="true"></div>
+        <p class="footer-dedication">
+            <em>made with all my love, just for you</em>
+        </p>
+        <div class="footer-actions">
+            <button id="replayAllBtn" class="btn-outline" type="button">Watch the film again</button>
+        </div>
+        <p class="footer-mark">LOVE EYE &middot; YOU &amp; ME &middot; FOREVER</p>
+    </footer>
+
+    <!-- Fullscreen Theater Modal -->
+    <div id="theaterModal" class="theater-modal" role="dialog" aria-modal="true" aria-label="Fullscreen film view"
+        hidden>
+        <button id="closeTheaterBtn" class="theater-close" type="button" aria-label="Close fullscreen view">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" />
+            </svg>
+        </button>
+        <div class="theater-slot" id="theaterSlot"></div>
+        <div class="theater-caption" id="theaterCaption"></div>
+    </div>
+
+    <script src="./app.js" defer></script>
+</body>
+
+</html>
